@@ -1,0 +1,35 @@
+{
+ "resourceType": "Patient",
+ "id": "QDDDOOJAOC4",
+ "identifier": [
+  {
+   "system": "http://hl7.org/fhir/sid/us-ssn",
+   "value": "912-04-6331"
+  }
+ ],
+ "name": [
+  {
+   "family": "Holloway",
+   "given": [
+    "Sage"
+   ]
+  }
+ ],
+ "birthDate": "1980-04-08",
+ "telecom": [
+  {
+   "system": "email",
+   "value": "uyillltgtqbxyk3lb@gmail.com"
+  },
+  {
+   "system": "phone",
+   "value": "555-555-0133"
+  }
+ ],
+ "address": [
+  {
+   "text": "[removed]",
+   "postalCode": "97200"
+  }
+ ]
+}

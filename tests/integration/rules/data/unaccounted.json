@@ -1,0 +1,4157 @@
+[
+ {
+  "name": "half of what was removed was given",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "10",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 10 mg, given 5 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "nothing was given",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "the rest was wasted",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "10",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "waste",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:05:00+00:00",
+     "witness_id": "S0000000002"
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": []
+ },
+ {
+  "name": "the rest was returned",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "10",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "return",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:05:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": []
+ },
+ {
+  "name": "each removal has its own dose",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000002",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T12:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T12:05:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": []
+ },
+ {
+  "name": "one dose does not cover two removals",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T12:05:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T12:05:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "the chart's clock is behind the cabinet's",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T07:40:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": []
+ },
+ {
+  "name": "the feeds end before the window does",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T11:59:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T11:59:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": []
+ },
+ {
+  "name": "the window has just ended",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T12:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T12:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a dose by someone else does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000002"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "another drug does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a dose for someone else does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    },
+    {
+     "resourceType": "Patient",
+     "id": "P0000000002",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6002"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookca",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    },
+    {
+     "encounter_id": "E0000000002",
+     "patient_id": "P0000000002",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000002",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000002"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000001",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000002"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "given_not_taken",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000002",
+    "unit": null,
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:10:00+00:00",
+    "detail": "given 5 mg without a removal"
+   },
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a waste for someone else does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    },
+    {
+     "resourceType": "Patient",
+     "id": "P0000000002",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6002"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookca",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    },
+    {
+     "encounter_id": "E0000000002",
+     "patient_id": "P0000000002",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000002",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000002"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000002",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "waste",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:05:00+00:00",
+     "witness_id": "S0000000002"
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a waste by someone else does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000000002",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000002",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "waste",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:05:00+00:00",
+     "witness_id": "S0000000001"
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a dose that was not done does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000777",
+     "status": "not-done",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ]
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a dose entered in error does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000777",
+     "status": "entered-in-error",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ },
+ {
+  "name": "a dose whose status is unknown does not count",
+  "input": {
+   "drugs": [
+    {
+     "ndc": "00000-0001-01",
+     "name": "Oxycodone 5 mg",
+     "is_controlled": "yes"
+    },
+    {
+     "ndc": "00000-0003-01",
+     "name": "Acetaminophen 325 mg",
+     "is_controlled": "no"
+    }
+   ],
+   "staff": [
+    {
+     "staff_id": "S0000000001",
+     "first_name": "Dev",
+     "last_name": "Hale0"
+    },
+    {
+     "staff_id": "S0000000002",
+     "first_name": "Dev",
+     "last_name": "Hale1"
+    },
+    {
+     "staff_id": "S0000000003",
+     "first_name": "Dev",
+     "last_name": "Hale2"
+    },
+    {
+     "staff_id": "S0000000004",
+     "first_name": "Dev",
+     "last_name": "Hale3"
+    },
+    {
+     "staff_id": "S0000000005",
+     "first_name": "Dev",
+     "last_name": "Hale4"
+    },
+    {
+     "staff_id": "S0000000006",
+     "first_name": "Dev",
+     "last_name": "Hale5"
+    },
+    {
+     "staff_id": "S0000000007",
+     "first_name": "Dev",
+     "last_name": "Hale6"
+    },
+    {
+     "staff_id": "S0000000008",
+     "first_name": "Dev",
+     "last_name": "Hale7"
+    }
+   ],
+   "patients": [
+    {
+     "resourceType": "Patient",
+     "id": "P0000000001",
+     "identifier": [
+      {
+       "system": "http://hl7.org/fhir/sid/us-ssn",
+       "value": "123-45-6001"
+      }
+     ],
+     "name": [
+      {
+       "family": "Brookba",
+       "given": [
+        "Ana"
+       ]
+      }
+     ],
+     "birthDate": "1980-01-02",
+     "telecom": [],
+     "address": [
+      {
+       "postalCode": "97201"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "encounter_id": "E0000000001",
+     "patient_id": "P0000000001",
+     "unit": "4 West",
+     "admitted_at": "2026-11-28T00:00:00+00:00",
+     "discharged_at": ""
+    }
+   ],
+   "orders": [
+    {
+     "resourceType": "MedicationRequest",
+     "id": "O0000000001",
+     "status": "active",
+     "intent": "order",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "authoredOn": "2026-11-28T06:00:00+00:00",
+     "dosageInstruction": [
+      {
+       "timing": {
+        "repeat": {
+         "boundsPeriod": {
+          "start": "2026-11-28T06:00:00+00:00",
+          "end": "2026-11-29T06:00:00+00:00"
+         },
+         "frequency": 1,
+         "period": 4,
+         "periodUnit": "h"
+        }
+       },
+       "asNeededBoolean": true,
+       "doseAndRate": [
+        {
+         "doseQuantity": {
+          "value": 5,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "administrations": [
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000009999",
+     "status": "completed",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0003-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T20:00:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 325,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    },
+    {
+     "resourceType": "MedicationAdministration",
+     "id": "A0000000777",
+     "status": "unknown",
+     "medicationCodeableConcept": {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/sid/ndc",
+        "code": "00000-0001-01"
+       }
+      ]
+     },
+     "subject": {
+      "reference": "Patient/P0000000001"
+     },
+     "effectiveDateTime": "2026-11-28T08:10:00+00:00",
+     "performer": [
+      {
+       "actor": {
+        "reference": "Practitioner/S0000000001"
+       }
+      }
+     ],
+     "dosage": {
+      "dose": {
+       "value": 5,
+       "unit": "mg",
+       "system": "http://unitsofmeasure.org",
+       "code": "mg"
+      }
+     }
+    }
+   ],
+   "cabinet_events": [
+    {
+     "event_id": "C0000000001",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0001-01",
+     "action": "remove",
+     "amount_mg": "5",
+     "at": "2026-11-28T08:00:00+00:00",
+     "witness_id": ""
+    },
+    {
+     "event_id": "C0000009999",
+     "patient_id": "P0000000001",
+     "staff_id": "S0000000001",
+     "unit": "4 West",
+     "ndc": "00000-0003-01",
+     "action": "remove",
+     "amount_mg": "325",
+     "at": "2026-11-28T20:00:00+00:00",
+     "witness_id": ""
+    }
+   ]
+  },
+  "expected": [
+   {
+    "rule": "unaccounted",
+    "staff_id": "S0000000001",
+    "patient_id": "P0000000001",
+    "unit": "4 West",
+    "ndc": "00000-0001-01",
+    "at": "2026-11-28T08:00:00+00:00",
+    "detail": "removed 5 mg, given 0 mg, returned or wasted 0 mg"
+   }
+  ]
+ }
+]

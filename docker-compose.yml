@@ -1,0 +1,49 @@
+# Nothing here can be reached from outside, or reach the internet.
+name: medreconcile
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: feeds
+      POSTGRES_PASSWORD: ${DB_SECRET:?run ./setup.sh first}
+      POSTGRES_DB: feeds
+    volumes: ["db:/var/lib/postgresql/data"]
+    networks: [inside]
+    healthcheck:
+      test: pg_isready -U feeds
+      interval: 2s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: live
+    profiles: [tools]
+    environment:
+      DATABASE_URL: postgresql://feeds:${DB_SECRET:?run ./setup.sh first}@db:5432/feeds
+      ANONYMIZE_KEY: ${ANONYMIZE_KEY:?run ./setup.sh first}
+    volumes: ["./data:/app/data"]
+    networks: [inside]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  tests:
+    build:
+      context: .
+      target: test
+    profiles: [tests]
+    environment:
+      DATABASE_URL: postgresql://feeds:${DB_SECRET:?run ./setup.sh first}@db:5432/feeds
+    networks: [inside]
+    depends_on:
+      db: {condition: service_healthy}
+
+networks:
+  inside:
+    internal: true
+
+volumes:
+  db:

@@ -1,0 +1,35 @@
+{
+ "resourceType": "Patient",
+ "id": "P0000000001",
+ "identifier": [
+  {
+   "system": "http://hl7.org/fhir/sid/us-ssn",
+   "value": "123-45-6789"
+  }
+ ],
+ "name": [
+  {
+   "family": "Brook",
+   "given": [
+    "Ana"
+   ]
+  }
+ ],
+ "birthDate": "1980-01-02",
+ "telecom": [
+  {
+   "system": "email",
+   "value": "ana.brook@gmail.com"
+  },
+  {
+   "system": "phone",
+   "value": "503-867-5309"
+  }
+ ],
+ "address": [
+  {
+   "text": "Ana prefers mornings.",
+   "postalCode": "97201"
+  }
+ ]
+}
